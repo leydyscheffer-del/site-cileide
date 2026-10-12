@@ -1,0 +1,7 @@
+{
+  "name": "site-de-bolso-template",
+  "compatibility_date": "2026-10-10",
+  "assets": {
+    "directory": "./dist"
+  }
+}

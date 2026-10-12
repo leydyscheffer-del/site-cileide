@@ -1,0 +1,29 @@
+{
+  "nome": "Ana Exemplo",
+  "profissao": "Psicóloga",
+  "crp": "00/00000",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "bairro": "Pinheiros",
+  "abordagem": "Terapia Cognitivo-Comportamental",
+  "modalidade": ["presencial", "online"],
+  "bio": "Texto curto de apresentação, em duas ou três frases.",
+  "descricao_seo": "Psicóloga em Pinheiros, São Paulo. Terapia Cognitivo-Comportamental, presencial e online. Agende uma conversa.",
+  "servicos": [
+    { "titulo": "Terapia individual", "descricao": "Sessões semanais de 50 minutos, com acolhimento e escuta qualificada." },
+    { "titulo": "Atendimento online", "descricao": "As mesmas sessões por videochamada, de onde você estiver." },
+    { "titulo": "Primeira conversa", "descricao": "Um primeiro encontro para entender sua demanda e tirar dúvidas sobre o processo." }
+
+  ],
+  "faq": [
+  { "pergunta": "Como funciona a primeira sessão?", "resposta": "É um encontro para nos conhecermos, entender o que levou você até aqui e combinar como o trabalho pode acontecer." },
+  { "pergunta": "Quanto tempo dura cada sessão?", "resposta": "Em geral, 50 minutos, com frequência combinada entre nós." },
+  { "pergunta": "Como é o atendimento online?", "resposta": "Acontece por videochamada, com a mesma duração e estrutura do presencial. Você precisa de um local reservado e de boa conexão." },
+  { "pergunta": "Como agendo uma conversa?", "resposta": "Pelo botão de WhatsApp desta página." }
+],
+  "contato_texto": "Se quiser conversar, é só chamar pelo WhatsApp.",
+  "whatsapp": "5511900000000",
+  "whatsapp_mensagem": "Olá! Vi seu site e gostaria de agendar uma conversa.",
+  "instagram": "anaexemplo",
+  "og_image": ""
+}
