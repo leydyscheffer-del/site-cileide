@@ -63,9 +63,8 @@ As cores do site são 100% desacopladas dos componentes. Elas ficam em:
 ```
 
 ### Como trocar a cor do site inteiro:
-1. Abra [`src/config/site.json`](file:///C:/Users/user/Documents/git-documents/sites/cileideferreira/src/config/site.json) e mude `"paleta": "volpatto"` para `"salvia"` ou `"terracota"`.
-2. Abra [`src/styles/global.css`](file:///C:/Users/user/Documents/git-documents/sites/cileideferreira/src/styles/global.css) e ajuste a linha de importação correspondente:
-   `@import "./palettes/volpatto.css";`
+1. Abra [`src/config/site.json`](file:///C:/Users/user/Documents/git-documents/sites/cileideferreira/src/config/site.json) e mude `"paleta": "salvia"` para `"volpatto"` ou `"terracota"`.
+2. **Pronto!** O sistema sincroniza automaticamente o `src/styles/global.css` em tempo de desenvolvimento (com Hot Reload) e no build de produção. Não é mais necessário editar o CSS manualmente.
 
 ---
 

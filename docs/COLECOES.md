@@ -46,19 +46,20 @@ No arquivo `src/config/site.json`:
 
   --color-primary: #5b7c6f;
   --color-primary-dark: #435d52;
-  --color-surface: #fbfaf7;
-  --color-surface-alt: #f1efe8;
-  --color-ink: #1f2a26;
-  --color-ink-soft: #55625c;
-  --color-line: #e2dfd5;
+  --color-surface: #1e2e26;
+  --color-surface-alt: #f7f9f6;
+  --color-surface-card: #e5ece7;
+  --color-ink: #182620;
+  --color-ink-soft: #4a5c53;
+  --color-ink-light: #ffffff;
+  --color-ink-light-soft: #d3dfd8;
+  --color-line: #d6e0d9;
+  --color-line-dark: #32473c;
   --color-white: #ffffff;
 }
 ```
-3. No `src/styles/global.css`, aponte o `@import` para a paleta desejada:
-```css
-@import "./palettes/<nome-da-paleta>.css";
-```
-4. Atualize o campo `"paleta": "<nome-da-paleta>"` em `src/config/site.json`.
+3. Defina o nome da nova paleta em `src/config/site.json` (`"paleta": "<nome-da-paleta>"`).
+4. O sistema sincroniza automaticamente o `src/styles/global.css` em tempo de execução e build!
 
 ---
 

@@ -1,5 +1,9 @@
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { sincronizarTema } from "./sync-theme.mjs";
+
+// Garante que global.css reflita site.json antes da checagem
+sincronizarTema();
 
 const bad = [];
 
