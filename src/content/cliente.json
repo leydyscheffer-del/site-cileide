@@ -1,43 +1,43 @@
 {
-  "nome": "Silvia Volpatto",
-  "profissao": "Psicóloga Clínica",
-  "crp": "02/789101",
-  "cidade": "Goiânia",
-  "uf": "GO",
-  "bairro": "Santana",
-  "endereco": "Avenida Ipanema, 307 - 1009 - Santana, Goiânia - GO",
-  "email": "contato@silviavolpatto.com.br",
-  "abordagem": "Terapia Cognitivo-Comportamental",
+  "nome": "Maria Cileide Ferreira",
+  "profissao": "Psicóloga",
+  "crp": "06/185854",
+  "cidade": "São Paulo",
+  "uf": "SP",
+  "bairro": "",
+  "endereco": "",
+  "email": "psicologa.mariacileide@outlook.com",
+  "abordagem": "Fenomenologia",
   "modalidade": ["presencial", "online"],
-  "titulo_hero": "Terapia Individual e para Casais",
-  "subtitulo_hero": "Compreenda e encontre respostas para os desafios que enfrenta. Uma vida mais satisfatória pode estar mais perto do que imagina.",
-  "bio": "Minha jornada na psicologia se iniciou na Universidade de Goiás, onde me formei, e a estendi a nível internacional, realizando mestrado na Université Paris Saclay. Minha abordagem tem como princípio a resolução de problemas de forma prática. Minha especialização em terapia de casais me ajuda a compreender suas necessidades individuais e a construir relações mais gratificantes para ambos.",
-  "bio_complementar": "Durante minha jornada, participei da história de mais de 500 casais a superarem adversidades e reconstruírem suas relações. Se você busca uma vida a dois mais tranquila e alinhada, estou aqui para ajudar.",
-  "descricao_seo": "Silvia Volpatto - Psicóloga Clínica (CRP 02/789101). Terapia Individual e para Casais em Goiânia e Online. Agende um atendimento.",
-  "demandas_titulo": "Viver bem é possível!",
-  "demandas_subtitulo": "Se você convive com...",
+  "titulo_hero": "Psicóloga Cileide Ferreira",
+  "subtitulo_hero": "Nunca é alto o preço a se pagar pelo privilégio de pertencer a si mesmo",
+  "bio": "Sou filha de agricultores nordestinos e tenho orgulho das minhas origens. Concluí o ensino médio pelo programa EJA, em escola pública, e enfrentei os desafios até conquistar minha vaga na faculdade por meio do Enem. Me formei como Bacharel em Psicologia em 2022.",
+  "bio_complementar": "Minha abordagem é a Fenomenologia, a partir da qual busco compreender a singularidade de cada existência, acolhendo as experiências e os sentidos que cada pessoa atribui à própria vida.",
+  "descricao_seo": "Cileide Ferreira - Psicóloga Clínica (CRP 06/185854). Terapia Individual e Social em São Paulo e Online. Agende um atendimento.",
+  "demandas_titulo": "Existem muitos motivos para começar a terapia",
+  "demandas_subtitulo": "Se você já se viu pensando sobre...",
   "demandas": [
-    "Conflitos no seu relacionamento",
-    "Sensação de vazio ou desconexão",
-    "Ansiedade e insegurança",
-    "Depressão que te incapacita",
-    "Procrastinação e perda de motivação"
+    "Autossabotagem",
+    "Relacionamentos",
+    "Questões de gênero",
+    "Ansiedade",
+    "Vícios"
   ],
-  "demandas_reflexao": "Saiba que a terapia é um espaço seguro para você reorganizar emoções, ressignificar experiências e retomar projetos. O contato com um terapeuta pode guiar o seu caminho para a autonomia, sentido e presença.",
+  "demandas_reflexao": "A terapia é um ambiente seguro de acolhimento e escuta qualificada, que te oferece a possibilidade de se ouvir, se perceber, se conhecer e a possibilidade de olhar o mundo através da lente que fizer sentido para você.",
   "servicos": [
     {
       "titulo": "Terapia Individual",
-      "descricao": "A partir da Terapia Cognitivo-Comportamental (TCC), trabalhamos para identificar padrões de pensamento e comportamento que estão afetando sua vida. Esta abordagem é baseada em evidências científicas que têm se mostrado altamente eficazes no tratamento de uma variedade de questões emocionais e psicológicas."
+      "descricao": "A partir da Fenomenologia, buscamos compreender como você vivencia e atribui significado às suas experiências, acolhendo sua forma singular de perceber e estar no mundo. Essa abordagem valoriza a escuta, a compreensão da sua experiência subjetiva e a construção de sentidos a partir daquilo que emerge na relação terapêutica."
     },
     {
-      "titulo": "Terapia para Casais",
-      "descricao": "Criamos um ambiente seguro para explorar e resolver conflitos. Os casais aprendem a lidar com os desentendimentos de forma construtiva e a encontrar soluções que funcionem para ambos. Para alguns casais, a terapia pode ajudar a renovar o compromisso com o relacionamento e a encontrar uma nova apreciação um pelo outro."
+      "titulo": "Terapia Social",
+      "descricao": "Feita por e para mulheres, a Terapia Social oferece atendimento psicológico online, ético e acolhedor, considerando as diferentes realidades, histórias e condições de vida de cada mulher. A proposta é tornar o cuidado com a saúde mental mais acessível, proporcionando um espaço seguro de escuta, acolhimento e reflexão."
     }
   ],
   "modalidades_info": [
     {
       "titulo": "Atendimento Presencial",
-      "descricao": "Meus serviços presenciais são realizados em Goiânia/GO. A clínica situa-se em área residencial e comercial. Conta com a discrição necessária para que os pacientes se sintam confortáveis e acolhidos durante o processo terapêutico."
+      "descricao": "Meus serviços presenciais são realizados em São Paulo/SP. A clínica situa-se em área residencial e comercial. Conta com a discrição necessária para que os pacientes se sintam confortáveis e acolhidos durante o processo terapêutico."
     },
     {
       "titulo": "Atendimento Online",
@@ -59,19 +59,19 @@
     }
   ],
   "contato_texto": "Agende uma consulta e se permita dar o primeiro passo para uma vida mais leve.",
-  "whatsapp": "5562999999999",
-  "whatsapp_mensagem": "Olá, Silvia! Gostaria de agendar um atendimento.",
-  "instagram": "silviavolpatto",
+  "whatsapp": "5511991291010",
+  "whatsapp_mensagem": "Olá, Cileide! Vim pelo site e gostaria de agendar um atendimento.",
+  "instagram": "cileidef.psi",
   "og_image": "",
   "imagens": {
     "hero": {
       "arquivo": "/images/hero.jpg",
-      "alt": "Retrato de Silvia Volpatto, Psicóloga Clínica",
+      "alt": "Retrato de Cileide Ferreira, Psicóloga Clínica",
       "obrigatoria": false
     },
     "sobre": {
       "arquivo": "/images/sobre.jpg",
-      "alt": "Silvia Volpatto em seu consultório",
+      "alt": "Cileide Ferreira em seu consultório",
       "obrigatoria": false
     }
   }

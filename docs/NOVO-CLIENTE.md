@@ -3,7 +3,7 @@
 Template de origem: template-v1.1.1
 
 ## Fases
-- [ ] Roteiro e textos
+- [x] Roteiro e textos
 - [ ] Identidade visual (tokens)
 - [ ] Imagens (favicon e og.png)
 - [ ] Links e botões
@@ -30,7 +30,7 @@ Template de origem: template-v1.1.1
 
 
 ## Fase atual
-(preencher)
+Tag fase-1-antigravity
 
 ## Última coisa que funcionou
 (citar uma tag)
