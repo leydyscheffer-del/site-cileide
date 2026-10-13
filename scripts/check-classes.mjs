@@ -27,6 +27,23 @@ try {
   // Tipografia
   if (!existsSync("src/config/typography.json")) {
     bad.push("Arquivo src/config/typography.json ausente.");
+  } else {
+    try {
+      const typoRaw = readFileSync("src/config/typography.json", "utf8");
+      const typo = JSON.parse(typoRaw);
+      for (const [chave, fam] of Object.entries(typo.familias || {})) {
+        if (fam.origem === "local" && fam.arquivos) {
+          for (const arq of fam.arquivos) {
+            const caminhoLocal = arq.caminho.startsWith("/") ? join("public", arq.caminho) : arq.caminho;
+            if (!existsSync(caminhoLocal)) {
+              bad.push(`Arquivo de fonte "${arq.caminho}" (${chave}) não encontrado em ${caminhoLocal}`);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      bad.push(`Erro ao validar typography.json: ${e.message}`);
+    }
   }
 
   // Imagens do cliente

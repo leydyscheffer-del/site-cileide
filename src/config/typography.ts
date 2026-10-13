@@ -71,6 +71,10 @@ export function gerarCssTipografia(): string {
 :root {
   --font-titulos: ${fontTituloVal};
   --font-corpo: ${fontCorpoVal};
+  --font-sans: ${fontCorpoVal};
+}
+body {
+  font-family: var(--font-corpo);
 }
 `;
 
