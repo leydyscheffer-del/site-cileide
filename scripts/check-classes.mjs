@@ -51,12 +51,14 @@ try {
   const cliente = JSON.parse(clienteRaw);
   if (cliente.imagens) {
     for (const [chave, img] of Object.entries(cliente.imagens)) {
-      if (img.obrigatoria && !img.arquivo) {
+      if (img.obrigatoria && !img.arquivo && !img.desktop && !img.mobile) {
         bad.push(`Imagem obrigatória "${chave}" declarada no cliente.json, mas sem arquivo definido.`);
-      } else if (img.arquivo) {
-        const caminhoLocal = img.arquivo.startsWith("/") ? join("public", img.arquivo) : img.arquivo;
+      }
+      const caminhos = [img.arquivo, img.desktop, img.mobile].filter(Boolean);
+      for (const cam of caminhos) {
+        const caminhoLocal = cam.startsWith("/") ? join("public", cam) : cam;
         if (!existsSync(caminhoLocal)) {
-          bad.push(`Arquivo de imagem "${img.arquivo}" (${chave}) não encontrado em ${caminhoLocal}`);
+          bad.push(`Arquivo de imagem "${cam}" (${chave}) não encontrado em ${caminhoLocal}`);
         }
       }
     }

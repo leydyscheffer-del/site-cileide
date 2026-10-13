@@ -89,3 +89,33 @@ export const variantesColecoes = {
 
 Para mudar a ordem ou ligar/desligar seções, basta alterar o array `secoes` em `src/config/site.json`.
 Não é necessário alterar nenhum arquivo `.astro`!
+
+---
+
+## 6. Como Criar e Alternar Variantes de Seções (ex.: Hero com Imagem de Fundo)
+
+O catálogo em `src/components/registry.ts` permite que uma mesma seção (como `hero`, `sobre`, `servicos`) possua múltiplos layouts independentes, sem risco de quebrar o projeto:
+
+### Formas de ativar no `src/config/site.json`:
+1. **Via propriedade `variante`**:
+```json
+{ "id": "inicio", "tipo": "hero", "variante": "overlay" }
+```
+2. **Via tipo composto direto**:
+```json
+{ "id": "inicio", "tipo": "hero-overlay" }
+```
+3. **Padrão da coleção atual**:
+```json
+{ "id": "inicio", "tipo": "hero" }
+```
+
+### Variantes de Hero disponíveis:
+- `padrao`: Texto vertical minimalista sem foto.
+- `editorial`: Layout split grid em duas colunas (foto em card ao lado do texto).
+- `overlay`: Layout com imagem de fundo responsiva (suporte a desktop e mobile) com textos e botão sobrepostos.
+
+### Como criar uma nova variante para qualquer seção:
+1. Crie o componente em `src/components/sections/<colecao>/<Secao><Variante>.astro` (usando `<Section>` como wrapper).
+2. Registre em `src/components/registry.ts` dentro de `variantesSecoes[secao][nomeVariante]`.
+3. Ative em `src/config/site.json` definindo `"variante": "<nomeVariante>"`.

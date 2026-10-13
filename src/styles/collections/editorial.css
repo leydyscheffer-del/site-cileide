@@ -30,3 +30,24 @@
   font-size: var(--text-sm);
   line-height: var(--text-sm--line-height);
 }
+
+/* Máscara de legibilidade suave para Hero com imagem: preserva o rosto nítido no topo */
+.hero-overlay-mask {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-surface-alt) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface-alt) 50%, transparent) 35%,
+    transparent 65%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-overlay-mask {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-surface-alt) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-surface-alt) 40%, transparent) 35%,
+      transparent 55%
+    );
+  }
+}

@@ -3,7 +3,7 @@
   "paleta": "mare-serena",
   "tipografia": "editorial",
   "secoes": [
-    { "id": "inicio", "tipo": "hero" },
+    { "id": "inicio", "tipo": "hero", "variante": "overlay" },
     { "id": "demandas", "tipo": "demandas" },
     { "id": "servicos", "tipo": "servicos" },
     { "id": "sobre", "tipo": "sobre" },

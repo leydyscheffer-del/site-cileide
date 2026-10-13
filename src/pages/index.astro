@@ -6,13 +6,14 @@ import { obterComponenteSecao } from "../components/registry";
 interface SecaoConfig {
   id: string;
   tipo: string;
+  variante?: string;
 }
 
 const secoes = (site.secoes as SecaoConfig[])
   .map((item) => ({
     id: item.id,
     tipo: item.tipo,
-    Componente: obterComponenteSecao(site.colecao, item.tipo),
+    Componente: obterComponenteSecao(site.colecao, item.tipo, item.variante),
   }))
   .filter((item) => item.Componente !== null);
 ---

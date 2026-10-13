@@ -133,22 +133,32 @@ O site usa fontes locais no formato `.woff2` (sem depender de Google Fonts onlin
 
 | Imagem | Localização | Proporção / Tamanho Ideal | Função |
 | :--- | :--- | :--- | :--- |
-| **`hero.jpg`** | `public/images/hero.jpg` | 3:4 (ex.: 900x1200 px) | Retrato principal de destaque no Hero |
+| **`hero-desktop.jpg`** | `public/images/hero-desktop.jpg` | 1920x630 px (ou 1920x1080) | Imagem de fundo panorâmica da Hero para computadores |
+| **`hero-mobile.jpg`** | `public/images/hero-mobile.jpg` | 767x838 px (ou vertical 3:4) | Imagem de fundo da Hero para celulares |
+| **`hero.jpg`** | `public/images/hero.jpg` | 3:4 (ex.: 900x1200 px) | Imagem padrão única de fallback da Hero |
 | **`sobre.jpg`** | `public/images/sobre.jpg` | 3:4 (ex.: 900x1200 px) | Retrato profissional da seção Sobre |
 | **`og.png`** | `public/og.png` | 1200x630 px (exato) | Miniatura que aparece no link do WhatsApp e Google |
 | **`favicon.svg`** | `public/favicon.svg` | Vetorial / Ícone quadrado | Ícone da aba do navegador |
 
 > [!TIP]  
-> Formatos recomendados: `.webp` (mais leve) ou `.jpg` otimizado (abaixo de 250KB cada).
+> Quando você usa a Hero Overlay, pode cadastrar no `cliente.json` imagens separadas para desktop e mobile:
+> ```json
+> "hero": {
+>   "desktop": "/images/hero-desktop.jpg",
+>   "mobile": "/images/hero-mobile.jpg",
+>   "arquivo": "/images/hero.jpg",
+>   "alt": "Retrato de Cileide Ferreira, Psicóloga Clínica"
+> }
+> ```
 
 ---
 
-## 5. Ordem e Seleção de Seções
+## 5. Ordem, Seleção e Variantes de Seções
 
 No arquivo 📁 **[`src/config/site.json`](file:///C:/Users/user/Documents/git-documents/sites/cileideferreira/src/config/site.json)**:
 ```json
 "secoes": [
-  { "id": "inicio", "tipo": "hero" },
+  { "id": "inicio", "tipo": "hero", "variante": "overlay" },
   { "id": "demandas", "tipo": "demandas" },
   { "id": "servicos", "tipo": "servicos" },
   { "id": "sobre", "tipo": "sobre" },
@@ -157,8 +167,13 @@ No arquivo 📁 **[`src/config/site.json`](file:///C:/Users/user/Documents/git-d
   { "id": "contato", "tipo": "contato" }
 ]
 ```
+
+* **Alternar o estilo da Hero:** Basta mudar o campo `"variante"` no bloco da seção `hero`:
+  * `"variante": "overlay"`: Novo layout com foto de fundo (desktop 1920x630 e mobile 767x838) e texto sobreposto.
+  * `"variante": "editorial"`: Layout clássico em grid de 2 colunas lado a lado.
+  * `"variante": "padrao"`: Layout vertical minimalista sem foto.
 * **Alterar a ordem:** Basta mover o objeto para cima ou para baixo.
-* **Ocultar uma seção:** Basta deletar a linha do array.
+* **Ocultar uma seção:** Basta deletar ou comentar o objeto no array.
 
 ---
 
