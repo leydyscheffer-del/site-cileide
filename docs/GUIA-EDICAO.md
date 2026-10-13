@@ -137,7 +137,7 @@ O site usa fontes locais no formato `.woff2` (sem depender de Google Fonts onlin
 | **`hero-mobile.jpg`** | `public/images/hero-mobile.jpg` | 767x838 px (ou vertical 3:4) | Imagem de fundo da Hero para celulares |
 | **`hero.jpg`** | `public/images/hero.jpg` | 3:4 (ex.: 900x1200 px) | Imagem padrão única de fallback da Hero |
 | **`sobre.jpg`** | `public/images/sobre.jpg` | 3:4 (ex.: 900x1200 px) | Retrato profissional da seção Sobre |
-| **`og.png`** | `public/og.png` | 1200x630 px (exato) | Miniatura que aparece no link do WhatsApp e Google |
+| **`og.jpg`** | `public/og.jpg` | 1200x630 px (exato) | Miniatura que aparece no link do WhatsApp e Google |
 | **`favicon.svg`** | `public/favicon.svg` | Vetorial / Ícone quadrado | Ícone da aba do navegador |
 
 > [!TIP]  
