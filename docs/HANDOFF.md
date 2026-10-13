@@ -17,12 +17,19 @@
   - [x] 5A Deploy manual no cloudflare workers
   - [x] 5B Deploy automático a cada push
 - [x] 6 Marcar como Template e testar com cliente fictício
+- [x] 7 Arquitetura Multi-Coleções & Paletas Desacopladas
+  - [x] 7A Catálogo dinâmico de seções (registry.ts)
+  - [x] 7B Sistema de tipografia local e semântica (typography.ts)
+  - [x] 7C Coleção Editorial (Hero, Sobre com foto opcional, Serviços em grid amplo)
+  - [x] 7D Extensibilidade com nova seção Formacao.astro
+  - [x] 7E Validação de build expandida (check-classes.mjs)
+  - [x] 7F Documentação operacional (COLECOES.md, GUIA-TIPOGRAFIA.md)
 
 ## Fase atual
-Projeto inicial finalizado
+Motor Multi-Coleções e Catálogo Extensível Finalizados com Sucesso.
 
 ## Última coisa que funcionou
-Commit 465959c "node 22.19+, checklist final e handoff" (tag fase-6-template; tag template-v1.0)
+Compilação completa estática (npm run build) e validação de classes, tokens e contratos (npm run check).
 
 ## Problema aberto
 (nenhum)

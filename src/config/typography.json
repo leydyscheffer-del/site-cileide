@@ -1,0 +1,33 @@
+{
+  "colecao": "editorial",
+  "familias": {
+    "inter": {
+      "nome": "Inter Variable",
+      "tipo": "sans",
+      "origem": "npm",
+      "pesos": [400, 500, 600, 700]
+    }
+  },
+  "papeis": {
+    "titulo": {
+      "familia": "inter",
+      "peso": 600,
+      "tamanho": "text-3xl"
+    },
+    "subtitulo": {
+      "familia": "inter",
+      "peso": 500,
+      "tamanho": "text-2xl"
+    },
+    "corpo": {
+      "familia": "inter",
+      "peso": 400,
+      "tamanho": "text-base"
+    },
+    "legenda": {
+      "familia": "inter",
+      "peso": 400,
+      "tamanho": "text-sm"
+    }
+  }
+}

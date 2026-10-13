@@ -1,30 +1,25 @@
 @import "tailwindcss";
+@import "./palettes/volpatto.css";
+@import "./collections/editorial.css";
 
 @theme {
-  /* Remove as paletas/raios/tamanhos padrão: só existe o que está aqui */
-  --color-*: initial;
+  /* Remove raios e tamanhos padrão: paleta é controlada em palettes/ */
   --radius-*: initial;
   --text-*: initial;
 
   /* Grade de espaçamento: p-4 = 16px, p-6 = 24px, p-16 = 64px */
   --spacing: 4px;
 
-  /* Cores */
-  --color-primary: #5b7c6f;
-  --color-primary-dark: #435d52;
-  --color-surface: #fbfaf7;
-  --color-surface-alt: #f1efe8;
-  --color-ink: #1f2a26;
-  --color-ink-soft: #55625c;
-  --color-line: #e2dfd5;
-  --color-white: #ffffff;
+  /* Larguras de container */
+  --container-xl: 36rem;
+  --container-4xl: 56rem;
 
-  /* Raios de borda */
+  /* Raios de borda compartilhados */
   --radius-input: 12px;
   --radius-card: 16px;
   --radius-button: 999px;
 
-  /* Tipografia */
+  /* Tipografia compartilhada */
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --text-sm: 0.875rem;  --text-sm--line-height: 1.5;
   --text-base: 1rem;    --text-base--line-height: 1.6;

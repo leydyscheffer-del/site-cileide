@@ -1,6 +1,6 @@
-# HANDOFF CLIENTE: [nome do cliente]
+# HANDOFF CLIENTE: Cileide Ferreira
 
-Template de origem: template-v1.0
+Template de origem: template-v1.1.1
 
 ## Fases
 - [ ] Roteiro e textos
@@ -12,8 +12,8 @@ Template de origem: template-v1.0
 - [ ] Deploy
 
 ## Checklist de novo cliente
-- [ ] Criar repositório a partir do template (Use this template), clonar e rodar `npm install`
-- [ ] Anotar no HANDOFF do cliente a versão do template usada (ex.: template-v1.0)
+- [x] Criar repositório a partir do template (Use this template), clonar e rodar `npm install`
+- [x] Anotar no HANDOFF do cliente a versão do template usada (ex.: template-v1.0)
 - [ ] Definir a identidade visual: cores no bloco @theme de src/styles/global.css
 - [ ] Conferir o contraste das cores novas no WebAIM (mínimo 4,5:1): branco sobre primary, primary-dark sobre surface, ink-soft sobre surface-alt
 - [ ] Alterar src/content/cliente.json (dados, contato_texto, og_image)

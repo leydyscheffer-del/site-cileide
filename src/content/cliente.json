@@ -1,29 +1,78 @@
 {
-  "nome": "Ana Exemplo",
-  "profissao": "Psicóloga",
-  "crp": "00/00000",
-  "cidade": "São Paulo",
-  "uf": "SP",
-  "bairro": "Pinheiros",
+  "nome": "Silvia Volpatto",
+  "profissao": "Psicóloga Clínica",
+  "crp": "02/789101",
+  "cidade": "Goiânia",
+  "uf": "GO",
+  "bairro": "Santana",
+  "endereco": "Avenida Ipanema, 307 - 1009 - Santana, Goiânia - GO",
+  "email": "contato@silviavolpatto.com.br",
   "abordagem": "Terapia Cognitivo-Comportamental",
   "modalidade": ["presencial", "online"],
-  "bio": "Texto curto de apresentação, em duas ou três frases.",
-  "descricao_seo": "Psicóloga em Pinheiros, São Paulo. Terapia Cognitivo-Comportamental, presencial e online. Agende uma conversa.",
+  "titulo_hero": "Terapia Individual e para Casais",
+  "subtitulo_hero": "Compreenda e encontre respostas para os desafios que enfrenta. Uma vida mais satisfatória pode estar mais perto do que imagina.",
+  "bio": "Minha jornada na psicologia se iniciou na Universidade de Goiás, onde me formei, e a estendi a nível internacional, realizando mestrado na Université Paris Saclay. Minha abordagem tem como princípio a resolução de problemas de forma prática. Minha especialização em terapia de casais me ajuda a compreender suas necessidades individuais e a construir relações mais gratificantes para ambos.",
+  "bio_complementar": "Durante minha jornada, participei da história de mais de 500 casais a superarem adversidades e reconstruírem suas relações. Se você busca uma vida a dois mais tranquila e alinhada, estou aqui para ajudar.",
+  "descricao_seo": "Silvia Volpatto - Psicóloga Clínica (CRP 02/789101). Terapia Individual e para Casais em Goiânia e Online. Agende um atendimento.",
+  "demandas_titulo": "Viver bem é possível!",
+  "demandas_subtitulo": "Se você convive com...",
+  "demandas": [
+    "Conflitos no seu relacionamento",
+    "Sensação de vazio ou desconexão",
+    "Ansiedade e insegurança",
+    "Depressão que te incapacita",
+    "Procrastinação e perda de motivação"
+  ],
+  "demandas_reflexao": "Saiba que a terapia é um espaço seguro para você reorganizar emoções, ressignificar experiências e retomar projetos. O contato com um terapeuta pode guiar o seu caminho para a autonomia, sentido e presença.",
   "servicos": [
-    { "titulo": "Terapia individual", "descricao": "Sessões semanais de 50 minutos, com acolhimento e escuta qualificada." },
-    { "titulo": "Atendimento online", "descricao": "As mesmas sessões por videochamada, de onde você estiver." },
-    { "titulo": "Primeira conversa", "descricao": "Um primeiro encontro para entender sua demanda e tirar dúvidas sobre o processo." }
-
+    {
+      "titulo": "Terapia Individual",
+      "descricao": "A partir da Terapia Cognitivo-Comportamental (TCC), trabalhamos para identificar padrões de pensamento e comportamento que estão afetando sua vida. Esta abordagem é baseada em evidências científicas que têm se mostrado altamente eficazes no tratamento de uma variedade de questões emocionais e psicológicas."
+    },
+    {
+      "titulo": "Terapia para Casais",
+      "descricao": "Criamos um ambiente seguro para explorar e resolver conflitos. Os casais aprendem a lidar com os desentendimentos de forma construtiva e a encontrar soluções que funcionem para ambos. Para alguns casais, a terapia pode ajudar a renovar o compromisso com o relacionamento e a encontrar uma nova apreciação um pelo outro."
+    }
+  ],
+  "modalidades_info": [
+    {
+      "titulo": "Atendimento Presencial",
+      "descricao": "Meus serviços presenciais são realizados em Goiânia/GO. A clínica situa-se em área residencial e comercial. Conta com a discrição necessária para que os pacientes se sintam confortáveis e acolhidos durante o processo terapêutico."
+    },
+    {
+      "titulo": "Atendimento Online",
+      "descricao": "Os atendimentos realizados de maneira online proporcionam a mesma eficácia e qualidade das sessões presenciais, realizados por videoconferência. Conduzidas em ambientes escolhidos por você, a distância física entre paciente e psicólogo não interfere."
+    }
   ],
   "faq": [
-  { "pergunta": "Como funciona a primeira sessão?", "resposta": "É um encontro para nos conhecermos, entender o que levou você até aqui e combinar como o trabalho pode acontecer." },
-  { "pergunta": "Quanto tempo dura cada sessão?", "resposta": "Em geral, 50 minutos, com frequência combinada entre nós." },
-  { "pergunta": "Como é o atendimento online?", "resposta": "Acontece por videochamada, com a mesma duração e estrutura do presencial. Você precisa de um local reservado e de boa conexão." },
-  { "pergunta": "Como agendo uma conversa?", "resposta": "Pelo botão de WhatsApp desta página." }
-],
-  "contato_texto": "Se quiser conversar, é só chamar pelo WhatsApp.",
-  "whatsapp": "5511900000000",
-  "whatsapp_mensagem": "Olá! Vi seu site e gostaria de agendar uma conversa.",
-  "instagram": "anaexemplo",
-  "og_image": ""
+    {
+      "pergunta": "Qual é a duração do tratamento?",
+      "resposta": "A duração da terapia não é fixa, pois varia de acordo com o perfil de cada pessoa, seu envolvimento com o processo terapêutico e as demandas que surgem ao longo do percurso."
+    },
+    {
+      "pergunta": "Quais são as formas de pagamento disponíveis?",
+      "resposta": "Ofereço as seguintes opções: PIX, boleto, cartão de crédito, transferência bancária e pagamento em espécie."
+    },
+    {
+      "pergunta": "Como agendar consulta online?",
+      "resposta": "Para consulta online, é necessário que semanalmente você esteja em um ambiente privado, silencioso e com bom acesso à internet. Entre em contato pelo WhatsApp e fale diretamente comigo para combinarmos horários e condições."
+    }
+  ],
+  "contato_texto": "Agende uma consulta e se permita dar o primeiro passo para uma vida mais leve.",
+  "whatsapp": "5562999999999",
+  "whatsapp_mensagem": "Olá, Silvia! Gostaria de agendar um atendimento.",
+  "instagram": "silviavolpatto",
+  "og_image": "",
+  "imagens": {
+    "hero": {
+      "arquivo": "/images/hero.jpg",
+      "alt": "Retrato de Silvia Volpatto, Psicóloga Clínica",
+      "obrigatoria": false
+    },
+    "sobre": {
+      "arquivo": "/images/sobre.jpg",
+      "alt": "Silvia Volpatto em seu consultório",
+      "obrigatoria": false
+    }
+  }
 }

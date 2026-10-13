@@ -1,8 +1,8 @@
 ---
-
 import "../styles/global.css";
 import "@fontsource-variable/inter";
 import cliente from "../content/cliente.json";
+import { gerarCssTipografia, obterPreloadsFontes } from "../config/typography";
 
 const { title, description } = Astro.props;
 const pageTitle =
@@ -10,6 +10,9 @@ const pageTitle =
 const pageDescription = description ?? cliente.descricao_seo;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = cliente.og_image ? new URL(cliente.og_image, Astro.site).href : null;
+
+const cssTipografia = gerarCssTipografia();
+const preloads = obterPreloadsFontes();
 
 const jsonLd = [
   {
@@ -41,6 +44,11 @@ const jsonLd = [
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" />
+
+    {preloads.map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
+    <style is:inline set:html={cssTipografia} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />

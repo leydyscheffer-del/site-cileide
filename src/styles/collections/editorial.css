@@ -1,0 +1,32 @@
+@theme {
+  --radius-card-lg: 24px;
+}
+
+/* Classes tipográficas semânticas da coleção editorial */
+.texto-titulo {
+  font-family: var(--font-titulos, Georgia, serif);
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl--line-height);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.texto-subtitulo {
+  font-family: var(--font-titulos, Georgia, serif);
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.texto-corpo {
+  font-family: var(--font-corpo, var(--font-sans));
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+.texto-legenda {
+  font-family: var(--font-corpo, var(--font-sans));
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}

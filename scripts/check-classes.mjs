@@ -1,8 +1,50 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const bad = [];
 
+// 1. Validação de Contratos de Configuração (site.json, typography.json, cliente.json)
+try {
+  const siteRaw = readFileSync("src/config/site.json", "utf8");
+  const site = JSON.parse(siteRaw);
+
+  // Paleta
+  const paletaPath = join("src/styles/palettes", `${site.paleta}.css`);
+  if (!existsSync(paletaPath)) {
+    bad.push(`Paleta configurada "${site.paleta}" não encontrada em ${paletaPath}`);
+  }
+
+  // Coleção
+  const colecaoPath = join("src/styles/collections", `${site.colecao}.css`);
+  if (!existsSync(colecaoPath)) {
+    bad.push(`Coleção configurada "${site.colecao}" não encontrada em ${colecaoPath}`);
+  }
+
+  // Tipografia
+  if (!existsSync("src/config/typography.json")) {
+    bad.push("Arquivo src/config/typography.json ausente.");
+  }
+
+  // Imagens do cliente
+  const clienteRaw = readFileSync("src/content/cliente.json", "utf8");
+  const cliente = JSON.parse(clienteRaw);
+  if (cliente.imagens) {
+    for (const [chave, img] of Object.entries(cliente.imagens)) {
+      if (img.obrigatoria && !img.arquivo) {
+        bad.push(`Imagem obrigatória "${chave}" declarada no cliente.json, mas sem arquivo definido.`);
+      } else if (img.arquivo) {
+        const caminhoLocal = img.arquivo.startsWith("/") ? join("public", img.arquivo) : img.arquivo;
+        if (!existsSync(caminhoLocal)) {
+          bad.push(`Arquivo de imagem "${img.arquivo}" (${chave}) não encontrado em ${caminhoLocal}`);
+        }
+      }
+    }
+  }
+} catch (err) {
+  bad.push(`Erro ao validar arquivos de configuração JSON: ${err.message}`);
+}
+
+// 2. Validação dos arquivos .astro
 function walk(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
@@ -11,7 +53,7 @@ function walk(dir) {
       const text = readFileSync(p, "utf8");
       const lines = text.split("\n");
 
-      // 1) Frontmatter: arquivo com import ou comentário de tokens precisa abrir e fechar com ---
+      // Frontmatter: arquivo com import ou comentário de tokens precisa abrir e fechar com ---
       const temJs = /^\s*(import\s|\/\/ Tokens)/m.test(text);
       if (temJs) {
         const fences = lines.filter((l) => l.trim() === "---").length;
@@ -19,13 +61,13 @@ function walk(dir) {
           bad.push(`${p}: frontmatter ausente ou incompleto (abrir e fechar com ---)`);
       }
 
-      // 2) Valores arbitrários de Tailwind e cores soltas
+      // Valores arbitrários de Tailwind e cores soltas
       lines.forEach((line, i) => {
         if (/\b[\w:-]+-\[[^\]]+\]/.test(line) || /#[0-9a-fA-F]{3,8}\b/.test(line))
           bad.push(`${p}:${i + 1}  ${line.trim()}`);
       });
 
-      // 3) Seções precisam usar o wrapper <Section>
+      // Seções precisam usar o wrapper <Section>
       const isento = ["Section.astro", "BotaoWhatsapp.astro"];
       if (p.includes("components") && !isento.includes(name) && !text.includes("<Section"))
         bad.push(`${p}: seção sem <Section> (corpo ausente?)`);
@@ -34,6 +76,7 @@ function walk(dir) {
 }
 
 walk("src");
+
 if (bad.length) {
   console.error("Problemas encontrados:\n" + bad.join("\n"));
   process.exit(1);

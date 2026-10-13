@@ -1,18 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
-import Hero from "../components/Hero.astro";
-import Sobre from "../components/Sobre.astro";
-import Servicos from "../components/Servicos.astro";
-import Faq from "../components/Faq.astro";
-import Contato from "../components/Contato.astro";
+import site from "../config/site.json";
+import { obterComponenteSecao } from "../components/registry";
 
+interface SecaoConfig {
+  id: string;
+  tipo: string;
+}
+
+const secoes = (site.secoes as SecaoConfig[])
+  .map((item) => ({
+    id: item.id,
+    tipo: item.tipo,
+    Componente: obterComponenteSecao(site.colecao, item.tipo),
+  }))
+  .filter((item) => item.Componente !== null);
 ---
+
 <Base>
   <main>
-    <Hero />
-    <Sobre />
-    <Servicos />
-    <Faq />
-    <Contato />
+    {secoes.map(({ id, Componente }) => (
+      <Componente id={id} />
+    ))}
   </main>
 </Base>

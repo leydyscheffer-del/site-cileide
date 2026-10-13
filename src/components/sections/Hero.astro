@@ -1,9 +1,9 @@
 ---
 // Tokens: text-ink, text-ink-soft, text-sm/lg/3xl, espaçamentos da grade de 4px
 // cliente.json: nome, profissao, crp, bairro, cidade, abordagem, modalidade
-import Section from "./Section.astro";
-import BotaoWhatsapp from "./BotaoWhatsapp.astro";
-import cliente from "../content/cliente.json";
+import Section from "../ui/Section.astro";
+import BotaoWhatsapp from "../common/BotaoWhatsapp.astro";
+import cliente from "../../content/cliente.json";
 
 const modalidade = cliente.modalidade.join(" e ");
 ---

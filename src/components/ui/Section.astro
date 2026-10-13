@@ -1,0 +1,12 @@
+---
+// Tokens: bg-surface, bg-surface-alt, px-6, py-16, md:py-24, max-w-xl, max-w-4xl
+// Props: id (âncora), tom ("base" ou "alt", alterna o fundo), largura ("padrao" ou "ampla")
+const { id, tom = "base", largura = "padrao" } = Astro.props;
+const fundo = tom === "alt" ? "bg-surface-alt" : "bg-surface";
+const container = largura === "ampla" ? "max-w-4xl" : "max-w-xl";
+---
+<section id={id} class={`${fundo} px-6 py-16 md:py-24`}>
+  <div class={`mx-auto ${container}`}>
+    <slot />
+  </div>
+</section>

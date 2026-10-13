@@ -1,0 +1,12 @@
+@theme {
+  --color-*: initial;
+
+  --color-primary: #a35d46;
+  --color-primary-dark: #824430;
+  --color-surface: #fdfaf7;
+  --color-surface-alt: #f7f1ea;
+  --color-ink: #2b211d;
+  --color-ink-soft: #6e5c54;
+  --color-line: #ebdcd4;
+  --color-white: #ffffff;
+}
