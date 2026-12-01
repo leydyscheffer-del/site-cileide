@@ -1,14 +1,18 @@
 ---
-// Tokens: text-ink, text-ink-soft, text-sm, text-3xl, text-balance, rounded-card, border, border-line, mt-2, mt-4, mt-6, gap-8, space-y-4, md:grid, md:grid-cols-2, md:gap-12, md:items-center
-// cliente.json: nome, bio, bio_complementar, imagens.sobre
+// Tokens: text-ink, text-ink-soft, text-sm, text-base, text-lg, text-balance, font-medium, leading-relaxed, uppercase, tracking-wider, bg-surface-card, rounded-card, border, border-line, p-6, mt-1, mt-2, mt-4, mt-6, mt-8, mb-8, space-y-4, flex, justify-center, object-cover, w-full, max-w-sm, shadow-sm, md:mb-0, md:grid, md:grid-cols-2, md:gap-12, md:items-center
+// cliente.json: nome, bio, bio_complementar, formacao (titulo, instituicao), imagens.sobre
 import Section from "../../ui/Section.astro";
 import cliente from "../../../content/cliente.json";
 
 const sobreImg = cliente.imagens?.sobre;
 const temImagem = Boolean(sobreImg?.arquivo);
+const formacoes = cliente.formacao || [];
 ---
+
 <Section id="sobre" tom="alt" largura="ampla">
-  <div class={temImagem ? "md:grid md:grid-cols-2 md:gap-12 md:items-center" : ""}>
+  <div
+    class={temImagem ? "md:grid md:grid-cols-2 md:gap-12 md:items-center" : ""}
+  >
     {temImagem && (
       <div class="mb-8 md:mb-0 flex justify-center">
         <img
@@ -24,20 +28,31 @@ const temImagem = Boolean(sobreImg?.arquivo);
       <p class="text-sm text-ink-soft uppercase tracking-wider">
         Prazer, eu sou a
       </p>
-      <h2 class="texto-titulo text-ink text-balance mt-2">
-        {cliente.nome}
-      </h2>
+      <h2 class="texto-titulo text-ink text-balance mt-2">{cliente.nome}</h2>
 
       <div class="mt-6 space-y-4 text-base text-ink-soft leading-relaxed">
-        <p>
-          {cliente.bio}
-        </p>
-        {cliente.bio_complementar && (
-          <p>
-            {cliente.bio_complementar}
-          </p>
-        )}
+        <p>{cliente.bio}</p>
+        {cliente.bio_complementar && <p>{cliente.bio_complementar}</p>}
       </div>
+
+      {formacoes.length > 0 && (
+        <div class="mt-8 bg-surface-card border border-line rounded-card p-6">
+          <h3 class="text-lg font-medium text-ink text-balance">
+            Formação e Experiência
+          </h3>
+
+          <ul class="mt-4 space-y-4">
+            {formacoes.map((item) => (
+              <li>
+                <p class="text-base text-ink font-medium text-balance">
+                  {item.titulo}
+                </p>
+                <p class="text-sm text-ink-soft mt-1">{item.instituicao}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </div>
 </Section>

@@ -1,0 +1,39 @@
+---
+// Tokens: text-ink, text-ink-soft, text-base, text-balance, leading-relaxed, rounded-card, border, border-line, mt-6, mb-8, space-y-4, flex, justify-center, object-cover, w-full, max-w-sm, shadow-sm, md:mb-0, md:grid, md:grid-cols-2, md:gap-12, md:items-center
+// cliente.json: acolhe_titulo, acolhe_texto, acolhe_texto_complementar, imagens.acolhe
+import Section from "../../ui/Section.astro";
+import cliente from "../../../content/cliente.json";
+
+const acolheImg = cliente.imagens?.acolhe;
+const temImagem = Boolean(acolheImg?.arquivo);
+---
+
+<Section id="acolhe" tom="card" largura="ampla">
+  <div
+    class={temImagem ? "md:grid md:grid-cols-2 md:gap-12 md:items-center" : ""}
+  >
+    {temImagem && (
+      <div class="mb-8 md:mb-0 flex justify-center">
+        <img
+          src={acolheImg.arquivo}
+          alt={acolheImg.alt || cliente.acolhe_titulo}
+          class="rounded-card border border-line object-cover w-full max-w-sm shadow-sm"
+          loading="lazy"
+        />
+      </div>
+    )}
+
+    <div>
+      <h2 class="texto-titulo text-ink text-balance">
+        {cliente.acolhe_titulo}
+      </h2>
+
+      <div class="mt-6 space-y-4 text-base text-ink-soft leading-relaxed">
+        <p>{cliente.acolhe_texto}</p>
+        {cliente.acolhe_texto_complementar && (
+          <p>{cliente.acolhe_texto_complementar}</p>
+        )}
+      </div>
+    </div>
+  </div>
+</Section>

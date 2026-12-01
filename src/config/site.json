@@ -7,6 +7,8 @@
     { "id": "demandas", "tipo": "demandas" },
     { "id": "servicos", "tipo": "servicos" },
     { "id": "sobre", "tipo": "sobre" },
+    { "id": "beneficios", "tipo": "beneficios" },
+    { "id": "acolhe", "tipo": "acolhe" },
     { "id": "modalidades", "tipo": "modalidades" },
     { "id": "faq", "tipo": "faq" },
     { "id": "contato", "tipo": "contato" }

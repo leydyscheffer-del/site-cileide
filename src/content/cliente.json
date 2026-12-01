@@ -8,11 +8,43 @@
   "endereco": "",
   "email": "psicologa.mariacileide@outlook.com",
   "abordagem": "Fenomenologia",
-  "modalidade": ["presencial", "online"],
-  "titulo_hero": "Psicóloga Existencial em São Paulo",
+  "modalidade": [
+    "presencial",
+    "online"
+  ],
+  "titulo_hero": "Psicóloga Existencial e Humanista em São Paulo",
   "subtitulo_hero": "Nunca é alto o preço a se pagar pelo privilégio de pertencer a si mesmo",
   "bio": "Sou filha de agricultores nordestinos e tenho orgulho das minhas origens. Concluí o ensino médio pelo programa EJA, em escola pública, e enfrentei os desafios até conquistar minha vaga na faculdade por meio do Enem. Me formei como Bacharel em Psicologia em 2022.",
   "bio_complementar": "Minha abordagem é a Fenomenologia, a partir da qual busco compreender a singularidade de cada existência, acolhendo as experiências e os sentidos que cada pessoa atribui à própria vida.",
+  "formacao": [
+    {
+      "titulo": "Bacharelado em Psicologia",
+      "instituicao": "Faculdade Anhanguera · Concluído em 2022"
+    },
+    {
+      "titulo": "Pós-graduação em Psicologia Existencial e Humanista",
+      "instituicao": "FAVENI · Especialização"
+    },
+    {
+      "titulo": "Pós-graduação em Psicologia do Trânsito",
+      "instituicao": "FAVENI · Em formação"
+    }
+  ],
+  "acolhe_titulo": "Acolhe - Espaço de Terapia Social",
+  "acolhe_texto": "A Clínica Acolhe Social é um espaço de cuidado, escuta e acolhimento, dedicado à saúde emocional das mulheres. Nosso propósito é ampliar o acesso à saúde mental, oferecendo atendimento psicológico por valor social, com ética, respeito e compromisso com a singularidade de cada mulher.",
+  "acolhe_texto_complementar": "Acreditamos que todas merecem ter um espaço onde possam falar sobre suas dores, reconhecer suas potencialidades e construir novas possibilidades para suas histórias. Porque cuidar da saúde emocional também é um direito, não um privilégio.",
+  "beneficios_titulo": "Benefícios da Psicoterapia",
+  "beneficios_abertura": "A terapia não é sobre aprender a viver da maneira que os outros esperam, mas sobre encontrar sentido na própria existência.",
+  "beneficios_cards": [
+    "A partir de uma perspectiva fenomenológica, o processo terapêutico é um convite a olhar para a própria experiência, reconhecer sentimentos, compreender os sentidos que atribuímos ao que vivemos e ampliar as possibilidades de existir.",
+    "É um espaço onde você pode se escutar sem julgamentos, reconhecer suas dores, questionar padrões, acolher suas contradições e perceber outras formas de se relacionar consigo mesma e com o mundo.",
+    "A terapia não oferece respostas prontas, mas possibilita novas perguntas, novas perspectivas e caminhos que talvez ainda não tenham sido percebidos."
+  ],
+  "beneficios_reflexoes": [
+    "Porque, muitas vezes, transformar a própria vida começa quando nos permitimos olhar para ela de um jeito diferente.",
+    "Fazer terapia é também se permitir existir com mais consciência, liberdade e autenticidade."
+  ],
+  "beneficios_fechamento": "A busca pela psicoterapia se dá não apenas para buscar tratar algum sofrimento, mas também para se compreender e se acolher de forma a prevenir adoecimentos.",
   "descricao_seo": "Cileide Ferreira - Psicóloga Clínica (CRP 06/185854). Terapia Individual e Social em São Paulo e Online. Agende um atendimento.",
   "demandas_titulo": "Existem muitos motivos para começar a terapia",
   "demandas_subtitulo": "Se você já se viu pensando sobre...",
@@ -36,10 +68,6 @@
   ],
   "modalidades_info": [
     {
-      "titulo": "Atendimento Presencial",
-      "descricao": "Meus serviços presenciais são realizados em São Paulo/SP. A clínica situa-se em área residencial e comercial. Conta com a discrição necessária para que os pacientes se sintam confortáveis e acolhidos durante o processo terapêutico."
-    },
-    {
       "titulo": "Atendimento Online",
       "descricao": "Os atendimentos realizados de maneira online proporcionam a mesma eficácia e qualidade das sessões presenciais, realizados por videoconferência. Conduzidas em ambientes escolhidos por você, a distância física entre paciente e psicólogo não interfere."
     }
@@ -51,11 +79,19 @@
     },
     {
       "pergunta": "Quais são as formas de pagamento disponíveis?",
-      "resposta": "Ofereço as seguintes opções: PIX, boleto, cartão de crédito, transferência bancária e pagamento em espécie."
+      "resposta": "Ofereço as seguintes opções: PIX, boleto, cartão de crédito e transferência bancária."
     },
     {
-      "pergunta": "Como agendar consulta online?",
-      "resposta": "Para consulta online, é necessário que semanalmente você esteja em um ambiente privado, silencioso e com bom acesso à internet. Entre em contato pelo WhatsApp e fale diretamente comigo para combinarmos horários e condições."
+      "pergunta": "Quais questões podem ser trabalhadas na psicoterapia?",
+      "resposta": "Ansiedade, autoestima, relacionamentos, dependência emocional, luto, sobrecarga emocional, conflitos familiares, autoconhecimento, dificuldades nos relacionamentos e momentos de transição da vida."
+    },
+    {
+      "pergunta": "Como saber se a psicoterapia é indicada para mim?",
+      "resposta": "Se você sente necessidade de compreender melhor o que está vivendo, elaborar experiências ou encontrar novas possibilidades para lidar com suas questões, a psicoterapia pode ser um caminho."
+    },
+    {
+      "pergunta": "Tenho dificuldade de falar sobre meus sentimentos. Mesmo assim posso fazer terapia?",
+      "resposta": "Sim. Você não precisa chegar à terapia sabendo exatamente o que dizer ou como expressar o que sente. O processo acontece gradualmente, respeitando seu tempo e suas possibilidades de expressão."
     }
   ],
   "contato_texto": "Agende uma consulta e se permita dar o primeiro passo para uma vida mais leve.",
@@ -66,7 +102,7 @@
   "imagens": {
     "hero": {
       "desktop": "/images/hero-cileide-desktop.webp",
-      "mobile": "/images/hero.webp",
+      "mobile": "/images/hero-cileide-2.webp",
       "arquivo": "/images/hero.webp",
       "alt": "Retrato de Cileide Ferreira, Psicóloga Clínica",
       "obrigatoria": false
@@ -74,6 +110,11 @@
     "sobre": {
       "arquivo": "/images/sobre.webp",
       "alt": "Cileide Ferreira em seu consultório",
+      "obrigatoria": false
+    },
+    "acolhe": {
+      "arquivo": "/images/projeto-acolhe.webp",
+      "alt": "Acolhe - Espaço de Terapia Social",
       "obrigatoria": false
     }
   }

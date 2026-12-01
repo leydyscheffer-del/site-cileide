@@ -9,6 +9,8 @@ import HeroOverlay from "./sections/editorial/HeroOverlay.astro";
 import DemandasEditorial from "./sections/editorial/DemandasEditorial.astro";
 import ServicosEditorial from "./sections/editorial/ServicosEditorial.astro";
 import SobreEditorial from "./sections/editorial/SobreEditorial.astro";
+import BeneficiosEditorial from "./sections/editorial/BeneficiosEditorial.astro";
+import AcolheEditorial from "./sections/editorial/AcolheEditorial.astro";
 import ModalidadesEditorial from "./sections/editorial/ModalidadesEditorial.astro";
 import FaqEditorial from "./sections/editorial/FaqEditorial.astro";
 import ContatoEditorial from "./sections/editorial/ContatoEditorial.astro";
@@ -22,6 +24,8 @@ export const secoesCompartilhadas: Record<string, any> = {
   contato: Contato,
   formacao: Formacao,
   demandas: DemandasEditorial,
+  beneficios: BeneficiosEditorial,
+  acolhe: AcolheEditorial,
   modalidades: ModalidadesEditorial,
   "hero-overlay": HeroOverlay,
   "hero-editorial": HeroEditorial,
@@ -37,6 +41,12 @@ export const variantesSecoes: Record<string, Record<string, any>> = {
   sobre: {
     padrao: Sobre,
     editorial: SobreEditorial,
+  },
+  beneficios: {
+    editorial: BeneficiosEditorial,
+  },
+  acolhe: {
+    editorial: AcolheEditorial,
   },
   servicos: {
     padrao: Servicos,
@@ -68,6 +78,8 @@ export const variantesColecoes: Record<string, Record<string, any>> = {
     demandas: DemandasEditorial,
     servicos: ServicosEditorial,
     sobre: SobreEditorial,
+    beneficios: BeneficiosEditorial,
+    acolhe: AcolheEditorial,
     modalidades: ModalidadesEditorial,
     faq: FaqEditorial,
     contato: ContatoEditorial,

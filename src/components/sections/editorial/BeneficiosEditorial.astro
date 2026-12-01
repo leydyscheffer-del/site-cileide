@@ -1,0 +1,53 @@
+---
+// Tokens: text-ink-light, text-ink-light-soft, text-base, text-lg, text-xl, text-balance, text-center, font-medium, leading-relaxed, border, border-t, border-l-2, border-line-dark, rounded-card, p-6, pl-4, mt-6, mt-8, mt-10, pt-8, space-y-4, grid, grid-cols-1, gap-6, max-w-xl, mx-auto, md:text-left, md:grid-cols-3, md:grid-cols-2, md:p-8
+// cliente.json: beneficios_titulo, beneficios_abertura, beneficios_cards, beneficios_reflexoes, beneficios_fechamento
+import Section from "../../ui/Section.astro";
+import cliente from "../../../content/cliente.json";
+
+const cards = cliente.beneficios_cards || [];
+const reflexoes = cliente.beneficios_reflexoes || [];
+---
+
+<Section id="beneficios" tom="base" largura="ampla">
+  <div class="max-w-xl mx-auto text-center">
+    <h2 class="texto-subtitulo text-ink-light text-balance">
+      {cliente.beneficios_titulo}
+    </h2>
+
+    <p class="mt-6 text-lg text-ink-light font-medium leading-relaxed text-balance">
+      {cliente.beneficios_abertura}
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+    {cards.map((paragrafo, index) => (
+      <div class="border border-line-dark rounded-card p-6 flex flex-col justify-between">
+        <div>
+          <span
+            aria-hidden="true"
+            class="texto-subtitulo text-ink-light-soft block"
+          >
+            0{index + 1}
+          </span>
+          <p class="mt-4 text-base text-ink-light-soft leading-relaxed">
+            {paragrafo}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-10 pt-8 border-t border-line-dark grid grid-cols-1 md:grid-cols-2 gap-6">
+    {reflexoes.map((frase) => (
+      <p class="border-l-2 border-line-dark pl-4 text-base text-ink-light leading-relaxed text-balance">
+        {frase}
+      </p>
+    ))}
+  </div>
+
+  <div class="mt-8 border border-line-dark rounded-card p-6 md:p-8 text-center">
+    <p class="text-base text-ink-light-soft leading-relaxed text-balance max-w-xl mx-auto">
+      {cliente.beneficios_fechamento}
+    </p>
+  </div>
+</Section>
