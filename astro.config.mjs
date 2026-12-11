@@ -20,7 +20,7 @@ function pluginSincronizarTema() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://cileide-ferreira.amostra-site.workers.dev/',
+  site: 'https://maria-cileide.teste-site.workers.dev/',
 
   vite: {
     plugins: [

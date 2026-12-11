@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cileide-ferreira.amostra-site.workers.dev/sitemap-index.xml
+Sitemap: https://maria-cileide.teste-site.workers.dev/sitemap-index.xml
