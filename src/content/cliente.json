@@ -4,12 +4,11 @@
   "crp": "06/185854",
   "cidade": "São Paulo",
   "uf": "SP",
-  "bairro": "",
+  "bairro": "Vila Sônia",
   "endereco": "",
   "email": "psicologa.mariacileide@outlook.com",
   "abordagem": "Fenomenologia",
   "modalidade": [
-    "presencial",
     "online"
   ],
   "titulo_hero": "Psicóloga Existencial e Humanista em São Paulo",
@@ -45,7 +44,7 @@
     "Fazer terapia é também se permitir existir com mais consciência, liberdade e autenticidade."
   ],
   "beneficios_fechamento": "A busca pela psicoterapia se dá não apenas para buscar tratar algum sofrimento, mas também para se compreender e se acolher de forma a prevenir adoecimentos.",
-  "descricao_seo": "Cileide Ferreira - Psicóloga Clínica (CRP 06/185854). Terapia Individual e Social em São Paulo e Online. Agende um atendimento.",
+  "descricao_seo": "Maria Cileide Ferreira, Psicóloga Existencial e Humanista (CRP 06/185854). Terapia Individual e Social em São Paulo e Online. Agende seu atendimento.",
   "demandas_titulo": "Existem muitos motivos para começar a terapia",
   "demandas_subtitulo": "Se você já se viu pensando sobre...",
   "demandas": [
@@ -102,19 +101,27 @@
   "imagens": {
     "hero": {
       "desktop": "/images/hero-cileide-desktop.webp",
+      "desktop_largura": 1920,
+      "desktop_altura": 630,
       "mobile": "/images/hero-cileide-2.webp",
-      "arquivo": "/images/hero.webp",
-      "alt": "Retrato de Cileide Ferreira, Psicóloga Clínica",
+      "mobile_largura": 900,
+      "mobile_altura": 1200,
+      "arquivo": "/images/hero-cileide-2.webp",
+      "alt": "Retrato de Maria Cileide Ferreira, Psicóloga Existencial e Humanista",
       "obrigatoria": false
     },
     "sobre": {
       "arquivo": "/images/sobre.webp",
-      "alt": "Cileide Ferreira em seu consultório",
+      "largura": 864,
+      "altura": 1215,
+      "alt": "Retrato de Maria Cileide Ferreira, Psicóloga Existencial e Humanista, sorrindo sentada em estúdio de fundo claro",
       "obrigatoria": false
     },
     "acolhe": {
       "arquivo": "/images/projeto-acolhe.webp",
-      "alt": "Acolhe - Espaço de Terapia Social",
+      "largura": 768,
+      "altura": 768,
+      "alt": "Logotipo do Acolhe - Espaço de Terapia Social em letras brancas sobre fundo verde-oliva",
       "obrigatoria": false
     }
   }

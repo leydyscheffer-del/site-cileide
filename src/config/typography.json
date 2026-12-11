@@ -50,12 +50,14 @@
   "papeis": {
     "titulo": {
       "familia": "lora",
-      "peso": 600,
+      "peso": 500,
+      "estilo": "italic",
       "tamanho": "text-3xl"
     },
     "subtitulo": {
       "familia": "lora",
-      "peso": 600,
+      "peso": 500,
+      "estilo": "italic",
       "tamanho": "text-2xl"
     },
     "corpo": {

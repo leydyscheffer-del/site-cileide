@@ -1,29 +1,78 @@
 ---
 import "../styles/global.css";
-import "@fontsource-variable/inter";
 import cliente from "../content/cliente.json";
 import { gerarCssTipografia, obterPreloadsFontes } from "../config/typography";
 
 const { title, description } = Astro.props;
 const pageTitle =
-  title ?? `${cliente.nome} | ${cliente.profissao} em ${cliente.cidade} · CRP ${cliente.crp}`;
+  title ??
+  `${cliente.nome} | ${cliente.profissao} em ${cliente.cidade} · CRP ${cliente.crp}`;
 const pageDescription = description ?? cliente.descricao_seo;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = cliente.og_image ? new URL(cliente.og_image, Astro.site).href : null;
+const ogImage = cliente.og_image
+  ? new URL(cliente.og_image, Astro.site).href
+  : null;
 
 const cssTipografia = gerarCssTipografia();
 const preloads = obterPreloadsFontes();
 
-const jsonLd = [
+const heroImg = cliente.imagens?.hero;
+const heroImgDesktop = heroImg?.desktop || heroImg?.arquivo;
+const heroImgMobile = heroImg?.mobile || heroImg?.arquivo;
+
+const sameAs = cliente.instagram
+  ? [`https://www.instagram.com/${cliente.instagram}`]
+  : [];
+const atendeOnline =
+  Array.isArray(cliente.modalidade) && cliente.modalidade.includes("online");
+const areaServed = atendeOnline ? [cliente.cidade, "Brasil"] : cliente.cidade;
+const telefone = cliente.whatsapp ? `+${cliente.whatsapp}` : null;
+
+const instituicoes = Array.from(
+  new Set(
+    (cliente.formacao || [])
+      .map((item) => item.instituicao?.split("·")[0]?.trim())
+      .filter(Boolean),
+  ),
+);
+
+const knowsAbout = [cliente.abordagem, ...(cliente.demandas || [])].filter(
+  Boolean,
+);
+
+const jsonLd: Record<string, unknown>[] = [
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: `${cliente.nome} - ${cliente.profissao}`,
     description: pageDescription,
     url: canonical,
-    areaServed: cliente.cidade,
-    sameAs: [`https://www.instagram.com/${cliente.instagram}`],
+    areaServed,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: cliente.cidade,
+      addressRegion: cliente.uf,
+      addressCountry: "BR",
+      ...(cliente.endereco && { streetAddress: cliente.endereco }),
+    },
+    ...(telefone && { telephone: telefone }),
+    ...(cliente.email && { email: cliente.email }),
+    ...(sameAs.length > 0 && { sameAs }),
     ...(ogImage && { image: ogImage }),
+    ...(cliente.servicos?.length > 0 && {
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Serviços de Psicologia",
+        itemListElement: cliente.servicos.map((servico) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: servico.titulo,
+            description: servico.descricao,
+          },
+        })),
+      },
+    }),
   },
   {
     "@context": "https://schema.org",
@@ -31,10 +80,40 @@ const jsonLd = [
     name: cliente.nome,
     jobTitle: cliente.profissao,
     url: canonical,
+    identifier: {
+      "@type": "PropertyValue",
+      name: "CRP",
+      value: cliente.crp,
+    },
+    ...(cliente.email && { email: cliente.email }),
+    ...(sameAs.length > 0 && { sameAs }),
     ...(ogImage && { image: ogImage }),
+    ...(knowsAbout.length > 0 && { knowsAbout }),
+    ...(instituicoes.length > 0 && {
+      alumniOf: instituicoes.map((name) => ({
+        "@type": "EducationalOrganization",
+        name,
+      })),
+    }),
   },
 ];
+
+if (cliente.faq?.length > 0) {
+  jsonLd.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: cliente.faq.map((item) => ({
+      "@type": "Question",
+      name: item.pergunta,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.resposta,
+      },
+    })),
+  });
+}
 ---
+
 <!doctype html>
 <html lang="pt-BR">
   <head>
@@ -43,20 +122,65 @@ const jsonLd = [
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-touch-icon.png"
+    />
+    <meta name="apple-mobile-web-app-title" content={cliente.nome} />
+    <link rel="manifest" href="/site.webmanifest" />
 
     {preloads.map((href) => (
       <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
     ))}
+    {heroImgDesktop && (
+      <link
+        rel="preload"
+        as="image"
+        href={heroImgDesktop}
+        media="(min-width: 768px)"
+        fetchpriority="high"
+      />
+    )}
+    {heroImgMobile && (
+      <link
+        rel="preload"
+        as="image"
+        href={heroImgMobile}
+        media="(max-width: 767px)"
+        fetchpriority="high"
+      />
+    )}
     <style is:inline set:html={cssTipografia} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={cliente.nome} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    {ogImage && (
+      <>
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={pageTitle} />
+      </>
+    )}
+    <meta
+      name="twitter:card"
+      content={ogImage ? "summary_large_image" : "summary"}
+    />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

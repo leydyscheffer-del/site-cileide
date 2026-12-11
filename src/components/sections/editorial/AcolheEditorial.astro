@@ -17,8 +17,11 @@ const temImagem = Boolean(acolheImg?.arquivo);
         <img
           src={acolheImg.arquivo}
           alt={acolheImg.alt || cliente.acolhe_titulo}
+          width={acolheImg.largura}
+          height={acolheImg.altura}
           class="rounded-card border border-line object-cover w-full max-w-sm shadow-sm"
           loading="lazy"
+          decoding="async"
         />
       </div>
     )}

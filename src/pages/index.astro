@@ -16,12 +16,17 @@ const secoes = (site.secoes as SecaoConfig[])
     Componente: obterComponenteSecao(site.colecao, item.tipo, item.variante),
   }))
   .filter((item) => item.Componente !== null);
+
+const ultimaEhContato = secoes.length > 0 && secoes[secoes.length - 1].tipo === "contato";
+const secoesPrincipais = ultimaEhContato ? secoes.slice(0, -1) : secoes;
+const secaoRodape = ultimaEhContato ? secoes[secoes.length - 1] : null;
 ---
 
 <Base>
   <main>
-    {secoes.map(({ id, Componente }) => (
+    {secoesPrincipais.map(({ id, Componente }) => (
       <Componente id={id} />
     ))}
   </main>
+  {secaoRodape && <secaoRodape.Componente id={secaoRodape.id} />}
 </Base>

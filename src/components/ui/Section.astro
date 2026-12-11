@@ -1,13 +1,14 @@
 ---
 // Tokens: bg-surface, bg-surface-alt, bg-surface-card, px-6, py-16, md:py-24, max-w-xl, max-w-4xl, w-full, relative
-// Props: id (âncora), tom ("base", "alt", "card" ou "transparente"), largura ("padrao", "ampla" ou "total"), semPadding (boolean)
-const { id, tom = "base", largura = "padrao", semPadding = false } = Astro.props;
+// Props: id (âncora), tom ("base", "alt", "card" ou "transparente"), largura ("padrao", "ampla" ou "total"), semPadding (boolean), tag ("section", "header" ou "footer")
+const { id, tom = "base", largura = "padrao", semPadding = false, tag = "section" } = Astro.props;
 const fundo = tom === "alt" ? "bg-surface-alt" : tom === "card" ? "bg-surface-card" : tom === "transparente" ? "" : "bg-surface";
 const container = largura === "ampla" ? "max-w-4xl" : largura === "total" ? "w-full" : "max-w-xl";
 const espacamento = semPadding ? "" : "px-6 py-16 md:py-24";
+const Tag = tag === "footer" ? "footer" : tag === "header" ? "header" : "section";
 ---
-<section id={id} class={`relative ${fundo} ${espacamento}`.trim()}>
+<Tag id={id} class={`relative ${fundo} ${espacamento}`.trim()}>
   <div class={`mx-auto ${container}`}>
     <slot />
   </div>
-</section>
+</Tag>

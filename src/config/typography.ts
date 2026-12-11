@@ -17,6 +17,7 @@ export interface FamiliaFonte {
 export interface PapelFonte {
   familia: string;
   peso: number;
+  estilo?: string;
   tamanho: string;
 }
 
@@ -86,14 +87,22 @@ body {
  */
 export function obterPreloadsFontes(): string[] {
   const preloads: string[] = [];
-  const papelTitulo = typography.papeis?.titulo;
-  if (!papelTitulo) return preloads;
+  const papeisCriticos = [typography.papeis?.titulo, typography.papeis?.corpo].filter(Boolean);
 
-  const familiaTitulo = typography.familias?.[papelTitulo.familia];
-  if (familiaTitulo?.origem === "local" && familiaTitulo.arquivos) {
-    const arq = familiaTitulo.arquivos.find((a) => a.peso === papelTitulo.peso) || familiaTitulo.arquivos[0];
-    if (arq?.caminho) {
-      preloads.push(arq.caminho);
+  for (const papel of papeisCriticos) {
+    const familia = typography.familias?.[papel.familia];
+    if (familia?.origem === "local" && familia.arquivos) {
+      const arq =
+        familia.arquivos.find(
+          (a) =>
+            a.peso === papel.peso &&
+            (!papel.estilo || (a.estilo || "normal") === papel.estilo)
+        ) ||
+        familia.arquivos.find((a) => a.peso === papel.peso) ||
+        familia.arquivos[0];
+      if (arq?.caminho && !preloads.includes(arq.caminho)) {
+        preloads.push(arq.caminho);
+      }
     }
   }
 

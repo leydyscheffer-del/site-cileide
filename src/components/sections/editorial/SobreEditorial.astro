@@ -18,8 +18,11 @@ const formacoes = cliente.formacao || [];
         <img
           src={sobreImg.arquivo}
           alt={sobreImg.alt || `Sobre ${cliente.nome}`}
+          width={sobreImg.largura}
+          height={sobreImg.altura}
           class="rounded-card border border-line object-cover w-full max-w-sm shadow-sm"
           loading="lazy"
+          decoding="async"
         />
       </div>
     )}

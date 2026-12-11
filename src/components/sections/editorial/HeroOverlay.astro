@@ -21,13 +21,22 @@ const descricao = cliente.subtitulo_hero || cliente.bio;
     {temImagem && (
       <picture class="absolute inset-0 w-full h-full pointer-events-none flex justify-center items-start">
         {imgDesktop && (
-          <source media="(min-width: 768px)" srcset={imgDesktop} />
+          <source
+            media="(min-width: 768px)"
+            srcset={imgDesktop}
+            width={heroImg?.desktop_largura}
+            height={heroImg?.desktop_altura}
+          />
         )}
         <img
           src={imgMobile || imgDesktop}
           alt={altTexto}
+          width={heroImg?.mobile_largura}
+          height={heroImg?.mobile_altura}
           class="w-full h-full object-contain object-top"
           loading="eager"
+          decoding="async"
+          fetchpriority="high"
         />
       </picture>
     )}
@@ -36,10 +45,10 @@ const descricao = cliente.subtitulo_hero || cliente.bio;
 
     <div class="relative z-10 mx-auto max-w-4xl px-6 py-8 md:py-16 flex flex-col justify-between">
       <!-- Identificação profissional sem linha divisória -->
-      <div class="flex justify-between items-center text-sm text-ink-soft">
+      <header class="flex justify-between items-center text-sm text-ink-soft">
         <span class="font-medium">{cliente.nome}</span>
         <span>CRP {cliente.crp}</span>
-      </div>
+      </header>
 
       <!-- Conteúdo sobreposto na área de leitura sem cobrir o topo da foto -->
       <div class="mt-48 md:mt-16 max-w-lg">
