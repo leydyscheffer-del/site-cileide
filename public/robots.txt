@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mariacileide.psc.br/sitemap-index.xml
+Sitemap: https://mariacileide.teste-exemplo.workers.dev/sitemap-index.xml
