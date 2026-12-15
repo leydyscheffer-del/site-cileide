@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import cliente from "../content/cliente.json";
+import site from "../config/site.json";
 import { gerarCssTipografia, obterPreloadsFontes } from "../config/typography";
 
 const { title, description } = Astro.props;
@@ -15,6 +16,8 @@ const ogImage = cliente.og_image
 
 const cssTipografia = gerarCssTipografia();
 const preloads = obterPreloadsFontes();
+const umamiId = site.analytics?.umamiId;
+const umamiSrc = site.analytics?.umamiSrc || "https://cloud.umami.is/script.js";
 
 const heroImg = cliente.imagens?.hero;
 const heroImgDesktop = heroImg?.desktop || heroImg?.arquivo;
@@ -183,8 +186,52 @@ if (cliente.faq?.length > 0) {
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {umamiId && (
+      <script defer src={umamiSrc} data-website-id={umamiId} />
+    )}
   </head>
   <body class="bg-surface font-sans text-ink">
     <slot />
+    {umamiId && (
+      <script is:inline>
+        (() => {
+          const vistas = new Set();
+          const registrar = (nome, dados) => {
+            if (typeof window.umami?.track === "function") {
+              window.umami.track(nome, dados);
+            }
+          };
+
+          if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  const id = entry.target.id;
+                  if (entry.isIntersecting && id && id !== "inicio" && !vistas.has(id)) {
+                    vistas.add(id);
+                    registrar("secao-vista", { secao: id });
+                    observer.unobserve(entry.target);
+                  }
+                }
+              },
+              { threshold: 0.35 }
+            );
+
+            document.querySelectorAll("section[id], footer[id]").forEach((el) => {
+              if (el.id !== "inicio") observer.observe(el);
+            });
+          }
+
+          document.querySelectorAll("details").forEach((el) => {
+            el.addEventListener("toggle", () => {
+              if (el.open) {
+                const pergunta = el.querySelector("summary span")?.textContent?.trim();
+                if (pergunta) registrar("faq-aberto", { pergunta });
+              }
+            });
+          });
+        })();
+      </script>
+    )}
   </body>
 </html>

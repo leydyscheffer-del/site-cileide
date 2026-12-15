@@ -20,7 +20,7 @@ function pluginSincronizarTema() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://mariacileide.teste-exemplo.workers.dev/',
+  site: 'https://mariacileide.psc.br/',
 
   vite: {
     plugins: [

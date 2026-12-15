@@ -15,7 +15,11 @@ import cliente from "../../../content/cliente.json";
       </p>
       {cliente.email && (
         <p class="text-sm text-ink-light-soft mt-2">
-          <a href={`mailto:${cliente.email}`} class="hover:underline">
+          <a
+            href={`mailto:${cliente.email}`}
+            data-umami-event="clique-email"
+            class="hover:underline"
+          >
             {cliente.email}
           </a>
         </p>
@@ -40,6 +44,7 @@ import cliente from "../../../content/cliente.json";
       <p class="text-sm text-ink-light-soft mt-1">
         <a
           href={`https://www.instagram.com/${cliente.instagram}`}
+          data-umami-event="clique-instagram"
           class="hover:underline"
           target="_blank"
           rel="noopener noreferrer"

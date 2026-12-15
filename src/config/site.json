@@ -2,6 +2,10 @@
   "colecao": "editorial",
   "paleta": "mare-serena",
   "tipografia": "editorial",
+  "analytics": {
+    "umamiId": "de01499b-4fbe-406f-b3ff-4c3a76021754",
+    "umamiSrc": "https://cloud.umami.is/script.js"
+  },
   "secoes": [
     { "id": "inicio", "tipo": "hero", "variante": "overlay" },
     { "id": "demandas", "tipo": "demandas" },
